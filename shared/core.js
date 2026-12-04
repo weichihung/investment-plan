@@ -2,15 +2,15 @@
   "use strict";
 
   const STORAGE_KEY = "investment-plan-settings-v2";
-  const DATA_VERSION = 33;
+  const DATA_VERSION = 34;
   const DIVIDEND_NET_FACTOR = 0.8;
   const SYMBOLS = ["VOO", "NVDA", "0050", "0056", "00919", "00631L"];
 
   // BEGIN WORKBOOK IMPORT
   const WORKBOOK_DATA = Object.freeze({
     "sourceFile": "投資試算表_2026-2048.xlsx",
-    "sourceModifiedAt": "2026-11-02T09:03:14",
-    "sourceSha256": "4fa9f128796abc625e7936ac8423ad19e5ab5c51b0cf9b8c361085a9786eea40",
+    "sourceModifiedAt": "2026-12-03T09:07:05+00:00",
+    "sourceSha256": "afd075c1e6866a6e016bee25e5fa74d1d44ee372b7f7a1abea4c5398a6b9520e",
     "settings": {
       "startYear": 2026,
       "startAge": 43,
@@ -18,7 +18,7 @@
       "autoRollFirstYearMonths": true,
       "firstYearMonths": 3,
       "firstYearDataMonth": 10,
-      "fxRate": 32.636828,
+      "fxRate": 32.98,
       "twPriceGrowth": 6,
       "usPriceGrowth": 6.5,
       "twDividendGrowth": 3,
@@ -30,9 +30,9 @@
       "fixedMonthly": 22000,
       "expenseInflation": 2.5,
       "annualSalaryMonths": 14,
-      "twdDeposit": 1257807,
-      "foreignDepositUsd": 10606.2758304,
-      "foreignDepositTwd": 346155.19999732,
+      "twdDeposit": 1255660,
+      "foreignDepositUsd": 9826.65251668,
+      "foreignDepositTwd": 324083,
       "bankMinimum": 650000,
       "carYear": 2030,
       "carPrice": 2000000,
@@ -46,49 +46,49 @@
       "homeLoanRate": 0,
       "homeLoanMonths": 0,
       "annualHomeCost": 0,
-      "updatedAt": "2026-11-02T09:08:10.007Z",
-      "quoteStatus": "附檔持股與計畫、最新可得收盤價及匯率（配息估算折減 20%）",
+      "updatedAt": "2026-12-04T23:45:32+00:00",
+      "quoteStatus": "Excel 附檔匯入（零值報價沿用上次有效值，配息已折減 20%）",
       "quoteDates": {
-        "TW": "2026-11-02",
-        "US": "2026-10-30",
-        "FX": "2026-11-02"
+        "TW": "2026-12-03",
+        "US": "2026-12-03",
+        "FX": "2026-12-03"
       }
     },
     "holdingSettings": {
       "VOO": {
-        "units": 18.58015,
-        "cost": 582.019,
-        "price": 694.81,
-        "annualDividend": 6.03434667
+        "units": 18.87033,
+        "cost": 583.673,
+        "price": 672.84,
+        "annualDividend": 6.13536
       },
       "NVDA": {
-        "units": 122.38722,
-        "cost": 155.289,
-        "price": 204.64,
-        "annualDividend": 0.8
+        "units": 126.35551,
+        "cost": 155.162,
+        "price": 152.95,
+        "annualDividend": 0.544
       },
       "0050": {
-        "units": 42.425,
-        "cost": 45.2,
-        "price": 104.1,
+        "units": 43.484,
+        "cost": 46.44,
+        "price": 97.9,
         "annualDividend": 1.28
       },
       "0056": {
         "units": 32,
         "cost": 31.03,
-        "price": 55.75,
+        "price": 48.96,
         "annualDividend": 3.9488
       },
       "00919": {
         "units": 51,
         "cost": 23.48,
-        "price": 32.48,
+        "price": 28.93,
         "annualDividend": 3.072
       },
       "00631L": {
         "units": 0,
         "cost": 0,
-        "price": 33.83,
+        "price": 27.38,
         "annualDividend": 0
       }
     },
