@@ -74,9 +74,8 @@ test("prefers newer exchange dates from the GitHub snapshot over a stale Worker"
 
 test("forecast remains finite after the quote integration", () => {
   const rows = core.forecast(core.clone(core.defaults));
-  assert.equal(rows.length, 23);
+  assert.equal(rows.length, core.defaults.endAge - core.defaults.startAge + 1);
   assert.ok(rows.every((row) => Object.values(row)
     .filter((value) => typeof value === "number")
     .every(Number.isFinite)));
-  assert.equal(rows.find((row) => row.year === 2030).stockSales, 0);
 });

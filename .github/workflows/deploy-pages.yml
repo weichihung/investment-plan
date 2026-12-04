@@ -1,0 +1,42 @@
+name: Deploy investment Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "deploy/**"
+      - "market-data.json"
+      - ".github/workflows/deploy-pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: investment-plan-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DRIVE_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Prepare desktop and mobile site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -a deploy/. "$RUNNER_TEMP/site/"
+          cp market-data.json "$RUNNER_TEMP/site/market-data.json"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -68,7 +68,7 @@ def parse_plan_cell(formula_value, cached_value, symbol: str, fx_rate: float, la
     return compact(number(cached_value, label, empty_zero=True))
 
 
-def read_workbook(path: Path, quote_date: str | None) -> dict:
+def read_workbook(path: Path, quote_date: str | None, source_metadata: dict | None = None) -> dict:
     formulas = openpyxl.load_workbook(path, data_only=False, read_only=True)
     values = openpyxl.load_workbook(path, data_only=True, read_only=True)
     required = {"設定", "持股現況", "投資計畫"}
@@ -106,6 +106,13 @@ def read_workbook(path: Path, quote_date: str | None) -> dict:
     foreign_deposit_twd = setting("C29", "外幣存款")
 
     source_modified = formulas.properties.modified
+    source_file = path.name
+    if source_metadata:
+        source_file = source_metadata["name"]
+        source_modified = datetime.fromisoformat(source_metadata["modifiedTime"].replace("Z", "+00:00"))
+        actual_sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual_sha256 != source_metadata["sha256"]:
+            raise ValueError("下載的 Excel 與來源紀錄不一致。")
     if source_modified is None:
         source_modified = datetime.fromtimestamp(path.stat().st_mtime)
     source_date = quote_date or source_modified.date().isoformat()
@@ -198,7 +205,7 @@ def read_workbook(path: Path, quote_date: str | None) -> dict:
         raise ValueError(f"投資計畫缺少年度：{', '.join(map(str, missing_years))}")
 
     return {
-        "sourceFile": path.name,
+        "sourceFile": source_file,
         "sourceModifiedAt": source_modified.isoformat(timespec="seconds"),
         "sourceSha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "settings": imported_settings,
@@ -287,6 +294,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="將投資 Excel 的核准輸入欄位匯入桌機版與手機版網站。")
     parser.add_argument("workbook", nargs="?", help="Excel 路徑；省略時尋找最新的投資試算表*.xlsx")
     parser.add_argument("--quote-date", help="附檔市場資料基準日，格式 YYYY-MM-DD；預設使用 Excel 修改日")
+    parser.add_argument("--source-metadata", type=Path, help="雲端來源檔名、修改時間及內容雜湊的 JSON 路徑")
     parser.add_argument("--apply", action="store_true", help="通過驗證後實際更新網站；未指定時只顯示預覽")
     parser.add_argument("--publish", action="store_true", help="更新後呼叫 GitHub Pages 發布程式")
     args = parser.parse_args()
@@ -295,7 +303,14 @@ def main() -> int:
 
     root = Path(__file__).resolve().parents[1]
     workbook = resolve_workbook(args.workbook)
-    data = read_workbook(workbook, args.quote_date)
+    source_metadata = None
+    if args.source_metadata:
+        source_metadata = json.loads(args.source_metadata.read_text(encoding="utf-8"))
+        if not isinstance(source_metadata, dict) or not all(
+            isinstance(source_metadata.get(key), str) for key in ("name", "modifiedTime", "sha256")
+        ):
+            raise ValueError("雲端來源紀錄格式不符。")
+    data = read_workbook(workbook, args.quote_date, source_metadata)
     preserved_prices = preserve_valid_prices(root, data)
     summary = {
         "workbook": str(workbook),

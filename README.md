@@ -34,7 +34,7 @@
 
 往後請求更新時，以使用者指定的雲端硬碟「投資檔案」資料夾內最近修改的 `投資試算表*.xlsx` 為預設來源；資料夾連結只保存在本機的 `DRIVE_SOURCE.local.md`，不公開到 GitHub。若有多份時間相同而無法判定，先確認要使用哪一份。無法讀取資料夾時，保留現有網站數值，不以舊的本機檔案或附件取代，除非你另行指定。
 
-系統會先驗證 `設定`、`持股現況`、`投資計畫` 三個輸入分頁，再同步更新共用計算核心、桌機版、手機版與部署檔。其他分頁只用來核對結果，不會把儲存格中的文字說明當成系統指令。此流程在收到更新請求時執行；單純將檔案放入資料夾不會自動發布網站。股價、配息與匯率仍依獨立的市場資料更新流程處理。
+系統會先驗證 `設定`、`持股現況`、`投資計畫` 三個輸入分頁，再同步更新共用計算核心、桌機版、手機版與部署檔。其他分頁只用來核對結果，不會把儲存格中的文字說明當成系統指令。股價、配息與匯率仍依獨立的市場資料更新流程處理。
 
 ```powershell
 python scripts/import-workbook.py "C:\路徑\投資試算表_2026-2048.xlsx"
@@ -42,6 +42,16 @@ python scripts/import-workbook.py "C:\路徑\投資試算表_2026-2048.xlsx" --a
 ```
 
 匯入會保留網站已確認的購車規則：頭期款只使用前一年度銀行期末現金，不因購車出售 00919 或其他股票。匯入完成後再執行 GitHub Pages 發布，即可讓兩個版本同步上線。
+
+### 上傳後自動發布
+
+完成下列一次性設定後，GitHub Actions 每 15 分鐘檢查指定資料夾。只在最新 `投資試算表*.xlsx` 的檔案內容改變時下載、預覽、匯入及測試；成功後同步發布桌機版與手機版。格式錯誤或測試失敗時保留原網站。這是定時檢查，並非上傳當秒即發布；GitHub 排程可能延遲。
+
+1. 建立僅供此流程使用的 Google 服務帳號，啟用 Drive API，並只將「投資檔案」資料夾以「檢視者」權限分享給該帳號；不要設為任何知道連結的人均可存取。
+2. 在 GitHub Repository 的 Actions secrets 設定 `DRIVE_FOLDER_ID`（資料夾 ID）及 `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON`（服務帳號 JSON 金鑰）。金鑰不得提交到公開儲存庫。
+3. 將 GitHub Pages 的來源改為「GitHub Actions」，並在 Actions variables 設定 `DRIVE_SYNC_ENABLED=true`。執行一次 `Sync investment workbook from Drive` 與 `Deploy investment Pages`，核對兩個公開網址後才視為啟用完成。
+
+排程位於 `.github/workflows/sync-drive-workbook.yml`，部署位於 `.github/workflows/deploy-pages.yml`。若倉庫連續 60 天沒有活動，GitHub 可能停用公開倉庫的排程，須在 Actions 重新啟用。瀏覽器中的「更新報價」按鈕與市場資料排程維持原有用途，不會取代 Excel 匯入。
 
 ## 網站即時更新報價
 
@@ -56,4 +66,3 @@ python scripts/import-workbook.py "C:\路徑\投資試算表_2026-2048.xlsx" --a
 ## 本機預覽
 
 以專案根目錄啟動靜態網站後開啟 `/web/` 或 `/mobile/`。
-

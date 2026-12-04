@@ -22,16 +22,21 @@ $files = @(
   @{ Local = "market-data.json"; Remote = "market-data.json" },
   @{ Local = "package.json"; Remote = "package.json" },
   @{ Local = ".github/workflows/update-market-data.yml"; Remote = ".github/workflows/update-market-data.yml" },
+  @{ Local = ".github/workflows/sync-drive-workbook.yml"; Remote = ".github/workflows/sync-drive-workbook.yml" },
+  @{ Local = ".github/workflows/deploy-pages.yml"; Remote = ".github/workflows/deploy-pages.yml" },
   @{ Local = "scripts/fetch-market.ps1"; Remote = "scripts/fetch-market.ps1" },
   @{ Local = "scripts/fetch-market.mjs"; Remote = "scripts/fetch-market.mjs" },
   @{ Local = "scripts/import-workbook.py"; Remote = "scripts/import-workbook.py" },
+  @{ Local = "scripts/sync-drive-workbook.py"; Remote = "scripts/sync-drive-workbook.py" },
+  @{ Local = "scripts/requirements-drive-sync.txt"; Remote = "scripts/requirements-drive-sync.txt" },
   @{ Local = "scripts/publish-github-pages.ps1"; Remote = "scripts/publish-github-pages.ps1" },
   @{ Local = "worker/wrangler.toml"; Remote = "worker/wrangler.toml" },
   @{ Local = "worker/README.md"; Remote = "worker/README.md" },
   @{ Local = "worker/src/index.js"; Remote = "worker/src/index.js" },
   @{ Local = "worker/src/market.js"; Remote = "worker/src/market.js" },
   @{ Local = "worker/test/market.test.mjs"; Remote = "worker/test/market.test.mjs" },
-  @{ Local = "test/core-market.test.cjs"; Remote = "test/core-market.test.cjs" }
+  @{ Local = "test/core-market.test.cjs"; Remote = "test/core-market.test.cjs" },
+  @{ Local = "test/test_drive_sync.py"; Remote = "test/test_drive_sync.py" }
 )
 
 function Invoke-GitHubJson {

@@ -55,11 +55,11 @@ Maintain a personal investment-planning system that provides:
 
 ## Workbook Source
 
-- For future user-requested site updates, use the investment workbook in the user's Google Drive folder as the default source. Read its exact URL from the local-only `DRIVE_SOURCE.local.md`; never publish that file or the private folder URL to GitHub. If the local file is unavailable, ask the user for the folder URL rather than guessing.
+- For future site updates, use the investment workbook in the user's Google Drive folder as the default source. Read its exact URL from the local-only `DRIVE_SOURCE.local.md`; never publish that file or the private folder URL to GitHub. If the local file is unavailable, ask the user for the folder URL rather than guessing.
 - Check files directly in that folder and select the most recently modified `投資試算表*.xlsx`. Do not select unrelated spreadsheets or descend into year folders. If matching files have an ambiguous order, ask which one to use.
-- Record the selected file name, modification time and Drive file ID or revision in the update report. Validate the workbook before replacing any existing values.
+- Record the selected file name, modification time and content checksum. Keep Drive file and folder IDs private. Validate the workbook before replacing any existing values.
 - Prefer the connected Drive integration; if it cannot access the folder, use the user's signed-in browser to download the file. If neither route works, explain the access problem and keep the current published data. Do not silently use an older local copy or attachment unless the user explicitly chooses it.
-- This is the source for workbook inputs, not a background watcher. Update the site when the user requests an update; keep live quote and FX refresh rules separate.
+- Once the private Drive credentials and `DRIVE_SYNC_ENABLED` variable are configured, `.github/workflows/sync-drive-workbook.yml` checks for a changed workbook every 15 minutes, validates the import, and publishes both versions. Without that setup, only manual updates are available. Keep live quote and FX refresh rules separate.
 
 ## Workbook Import Workflow
 
@@ -73,6 +73,7 @@ When the user requests an update from the Drive workbook or explicitly supplies 
 - Run a preview first, then rerun with `--apply` after validation.
 - The importer increments `DATA_VERSION`, updates cache versions and rebuilds both flattened deployment pages.
 - Publish and verify both public URLs after a successful import.
+- Automated imports must compare the workbook content hash, avoid repeat deployments, run syntax and forecast tests, and never log workbook values or credentials. A failed check leaves the published site unchanged.
 
 ## Quote Update Workflow
 
@@ -111,5 +112,4 @@ When the user requests `更新報價` or asks to update holdings plus quotes:
 - Repository: `weichihung/investment-plan`
 - Desktop: `https://weichihung.github.io/investment-plan/`
 - Mobile: `https://weichihung.github.io/investment-plan/mobile.html`
-- Publish from the `main` branch root through GitHub Pages.
-
+- Until the one-time Pages migration, the site uses the `main` branch root. After migration, `.github/workflows/deploy-pages.yml` uploads `deploy/` plus `market-data.json` to GitHub Pages; content-writing workflows explicitly dispatch it because commits made with `GITHUB_TOKEN` do not trigger a Pages build.

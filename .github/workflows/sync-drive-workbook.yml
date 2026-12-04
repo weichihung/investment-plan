@@ -1,0 +1,71 @@
+name: Sync investment workbook from Drive
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: investment-plan-content-write
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: vars.DRIVE_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install import dependencies
+        run: python -m pip install -r scripts/requirements-drive-sync.txt
+      - name: Test Drive file selection
+        run: python -m unittest discover -s test -p test_drive_sync.py
+      - name: Check private Drive folder
+        id: drive
+        env:
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python scripts/sync-drive-workbook.py \
+            --output "$RUNNER_TEMP/investment-workbook.xlsx" \
+            --metadata-output "$RUNNER_TEMP/drive-source.json"
+      - name: Preview and import changed workbook
+        if: steps.drive.outputs.changed == 'true'
+        run: |
+          python scripts/import-workbook.py "$RUNNER_TEMP/investment-workbook.xlsx" --source-metadata "$RUNNER_TEMP/drive-source.json" > "$RUNNER_TEMP/import-preview.json"
+          python scripts/import-workbook.py "$RUNNER_TEMP/investment-workbook.xlsx" --source-metadata "$RUNNER_TEMP/drive-source.json" --apply > "$RUNNER_TEMP/import-applied.json"
+          node --check shared/core.js
+          node --check shared/app.js
+          node --test worker/test/market.test.mjs test/core-market.test.cjs
+      - name: Commit validated desktop and mobile site
+        if: steps.drive.outputs.changed == 'true'
+        id: publish
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shared/core.js web/index.html mobile/index.html deploy
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Sync investment workbook from Drive"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub Pages
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main
