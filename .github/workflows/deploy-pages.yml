@@ -32,11 +32,19 @@ jobs:
       - name: Prepare desktop and mobile site
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          cp -a deploy/. "$RUNNER_TEMP/site/"
+          if [[ -f deploy/index.html && -f deploy/mobile.html ]]; then
+            cp -a deploy/. "$RUNNER_TEMP/site/"
+          else
+            cp index.html mobile.html app.js charts.js core.js d3.min.js \
+              styles.css mobile.css market-config.js README.md "$RUNNER_TEMP/site/"
+          fi
           cp market-data.json "$RUNNER_TEMP/site/market-data.json"
+          test -s "$RUNNER_TEMP/site/index.html"
+          test -s "$RUNNER_TEMP/site/mobile.html"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/site
       - id: deployment
         uses: actions/deploy-pages@v4
+
