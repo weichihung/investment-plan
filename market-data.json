@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T11:12:14.837Z",
+  "generatedAt": "2026-12-05T03:46:21.846Z",
   "status": "complete",
   "quotes": {
     "VOO": {
-      "price": 679.405,
-      "date": "2026-12-03",
+      "price": 669.35,
+      "date": "2026-12-04",
       "annualDividend": 6.03434667,
       "priceSource": "Nasdaq",
       "dividendSource": "Vanguard distributions, net 80%"
     },
     "NVDA": {
-      "price": 150.47,
-      "date": "2026-12-03",
+      "price": 138.63,
+      "date": "2026-12-04",
       "annualDividend": 0.8,
       "priceSource": "Nasdaq",
       "dividendSource": "NVIDIA quarterly dividend run rate, net 80%"
@@ -21,35 +21,35 @@
       "price": 96.4,
       "date": "2026-12-04",
       "annualDividend": 1.28,
-      "priceSource": "TWSE STOCK_DAY",
+      "priceSource": "TWSE OpenAPI",
       "dividendSource": "TWSE distributions, net 80%"
     },
     "0056": {
       "price": 48.22,
       "date": "2026-12-04",
       "annualDividend": 3.9488,
-      "priceSource": "TWSE STOCK_DAY",
+      "priceSource": "TWSE OpenAPI",
       "dividendSource": "TWSE distributions, net 80%"
     },
     "00919": {
       "price": 28.05,
       "date": "2026-12-04",
       "annualDividend": 3.072,
-      "priceSource": "TWSE STOCK_DAY",
+      "priceSource": "TWSE OpenAPI",
       "dividendSource": "Capital Investment Trust announcement, net 80%"
     },
     "00631L": {
       "price": 27.38,
       "date": "2026-12-04",
       "annualDividend": 0,
-      "priceSource": "TWSE STOCK_DAY",
+      "priceSource": "TWSE OpenAPI",
       "dividendSource": "No distribution"
     }
   },
   "fx": {
     "USD_TWD": {
-      "rate": 32.938641,
-      "date": "2026-12-04",
+      "rate": 33.015518,
+      "date": "2026-12-05",
       "source": "ExchangeRate-API"
     }
   },
