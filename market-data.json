@@ -1,55 +1,55 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T03:46:21.846Z",
+  "generatedAt": "2026-12-08T07:50:21.378Z",
   "status": "complete",
   "quotes": {
     "VOO": {
-      "price": 669.35,
-      "date": "2026-12-04",
+      "price": 662.795,
+      "date": "2026-12-07",
       "annualDividend": 6.03434667,
       "priceSource": "Nasdaq",
       "dividendSource": "Vanguard distributions, net 80%"
     },
     "NVDA": {
-      "price": 138.63,
-      "date": "2026-12-04",
+      "price": 130.82,
+      "date": "2026-12-07",
       "annualDividend": 0.8,
       "priceSource": "Nasdaq",
       "dividendSource": "NVIDIA quarterly dividend run rate, net 80%"
     },
     "0050": {
-      "price": 96.4,
-      "date": "2026-12-04",
+      "price": 91.3,
+      "date": "2026-12-08",
       "annualDividend": 1.28,
-      "priceSource": "TWSE OpenAPI",
+      "priceSource": "TWSE STOCK_DAY",
       "dividendSource": "TWSE distributions, net 80%"
     },
     "0056": {
-      "price": 48.22,
-      "date": "2026-12-04",
+      "price": 46.5,
+      "date": "2026-12-08",
       "annualDividend": 3.9488,
-      "priceSource": "TWSE OpenAPI",
+      "priceSource": "TWSE STOCK_DAY",
       "dividendSource": "TWSE distributions, net 80%"
     },
     "00919": {
-      "price": 28.05,
-      "date": "2026-12-04",
+      "price": 27.4,
+      "date": "2026-12-08",
       "annualDividend": 3.072,
-      "priceSource": "TWSE OpenAPI",
+      "priceSource": "TWSE STOCK_DAY",
       "dividendSource": "Capital Investment Trust announcement, net 80%"
     },
     "00631L": {
-      "price": 27.38,
-      "date": "2026-12-04",
+      "price": 24.68,
+      "date": "2026-12-08",
       "annualDividend": 0,
-      "priceSource": "TWSE OpenAPI",
+      "priceSource": "TWSE STOCK_DAY",
       "dividendSource": "No distribution"
     }
   },
   "fx": {
     "USD_TWD": {
-      "rate": 33.015518,
-      "date": "2026-12-05",
+      "rate": 32.988533,
+      "date": "2026-12-08",
       "source": "ExchangeRate-API"
     }
   },
