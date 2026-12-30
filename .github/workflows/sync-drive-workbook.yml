@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/sync-drive-workbook.yml"
+      - "test/core-market.test.cjs"
   schedule:
     - cron: "7,22,37,52 * * * *"
 
