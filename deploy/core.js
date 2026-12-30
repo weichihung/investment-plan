@@ -2,7 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "investment-plan-settings-v2";
-  const DATA_VERSION = 35;
+  const DATA_VERSION = 36;
+  const PLANNING_START_YEAR = 2027;
   const DIVIDEND_NET_FACTOR = 0.8;
   const SYMBOLS = ["VOO", "NVDA", "0050", "0056", "00919", "00631L"];
 
@@ -328,6 +329,13 @@
   const defaults = {
     dataVersion: DATA_VERSION,
     ...clone(WORKBOOK_DATA.settings),
+    startYear: Math.max(PLANNING_START_YEAR, Number(WORKBOOK_DATA.settings.startYear)),
+    startAge: Number(WORKBOOK_DATA.settings.startAge)
+      + Math.max(0, PLANNING_START_YEAR - Number(WORKBOOK_DATA.settings.startYear)),
+    firstYearMonths: Number(WORKBOOK_DATA.settings.startYear) < PLANNING_START_YEAR
+      ? 12 : Number(WORKBOOK_DATA.settings.firstYearMonths),
+    firstYearDataMonth: Number(WORKBOOK_DATA.settings.startYear) < PLANNING_START_YEAR
+      ? 1 : Number(WORKBOOK_DATA.settings.firstYearDataMonth),
     cashTargetBefore61: 800000,
     cashTargetAfter61: 1500000,
     safeWithdrawalRate: 4,
@@ -341,17 +349,25 @@
   }
 
   function hydrateSettings(saved) {
-    if (!saved || Number(saved.dataVersion) !== DATA_VERSION) return clone(defaults);
+    const isStartYearMigration = DATA_VERSION === 36 && Number(saved?.dataVersion) === 35;
+    if (!saved || (!isStartYearMigration && Number(saved.dataVersion) !== DATA_VERSION)) return clone(defaults);
+    const migrated = isStartYearMigration ? {
+      ...saved,
+      startYear: defaults.startYear,
+      startAge: defaults.startAge,
+      firstYearMonths: defaults.firstYearMonths,
+      firstYearDataMonth: defaults.firstYearDataMonth
+    } : saved;
     const hydrated = {
       ...clone(defaults),
-      ...saved,
+      ...migrated,
       dataVersion: DATA_VERSION,
-      quoteDates: { ...defaults.quoteDates, ...(saved.quoteDates || {}) },
+      quoteDates: { ...defaults.quoteDates, ...(migrated.quoteDates || {}) },
       holdingSettings: Object.fromEntries(SYMBOLS.map((symbol) => [
         symbol,
-        { ...defaults.holdingSettings[symbol], ...((saved.holdingSettings || {})[symbol] || {}) }
+        { ...defaults.holdingSettings[symbol], ...((migrated.holdingSettings || {})[symbol] || {}) }
       ])),
-      manualPlans: { ...clone(defaults.manualPlans), ...(saved.manualPlans || {}) }
+      manualPlans: { ...clone(defaults.manualPlans), ...(migrated.manualPlans || {}) }
     };
     if (!Number.isFinite(Number(hydrated.foreignDepositUsd))) {
       hydrated.foreignDepositUsd = Number(hydrated.foreignDepositTwd || 0) / Number(hydrated.fxRate || defaults.fxRate);
@@ -472,8 +488,7 @@
   }
 
   function projectedMarket(settings, year) {
-    const startYear = Number(settings.startYear);
-    const elapsed = Math.max(0, Number(year) - startYear);
+    const elapsed = Math.max(0, Number(year) - Number(WORKBOOK_DATA.settings.startYear));
     return Object.fromEntries(holdings.map((meta) => {
       const current = settings.holdingSettings[meta.symbol];
       const priceGrowth = Number(meta.market === "US" ? settings.usPriceGrowth : settings.twPriceGrowth) / 100;
@@ -587,9 +602,10 @@
     for (let year = startYear; year <= finalYear; year += 1) {
       const age = Number(settings.startAge) + (year - startYear);
       const activeMonths = year === startYear ? firstYearMonths : 12;
-      const salaryMonths = year === startYear
-        ? activeMonths
-        : (age < Number(settings.endAge) ? Number(settings.annualSalaryMonths) : 0);
+      const salaryMonths = age >= Number(settings.endAge) ? 0
+        : (year === startYear && startYear < 2027
+          ? activeMonths
+          : Number(settings.annualSalaryMonths) * activeMonths / 12);
       const market = projectedMarket(settings, year);
       const openingCash = cash;
       let stockSales = 0;
@@ -603,8 +619,9 @@
       }
 
       const openingPositions = { ...positions };
-      const salaryGrowth = Math.pow(1 + Number(settings.salaryGrowth) / 100, year - startYear);
-      const inflation = Math.pow(1 + Number(settings.expenseInflation) / 100, year - startYear);
+      const growthYears = Math.max(0, year - Number(WORKBOOK_DATA.settings.startYear));
+      const salaryGrowth = Math.pow(1 + Number(settings.salaryGrowth) / 100, growthYears);
+      const inflation = Math.pow(1 + Number(settings.expenseInflation) / 100, growthYears);
       const salary = Number(settings.monthlySalary) * salaryMonths * salaryGrowth;
       const dividendsBySymbol = {};
       SYMBOLS.forEach((symbol) => {

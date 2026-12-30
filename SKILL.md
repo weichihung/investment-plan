@@ -25,9 +25,9 @@ description: Maintain and extend this personal investment planning website, incl
 
 ## Financial Rules
 
-- Start planning in 2026 at age 43 and use the imported workbook's ending age.
-- Use the workbook's first-year remaining-month count; the current baseline is three months from October 2026 and rolls down automatically in later months.
-- Use 14 salary months from 2027 onward.
+- Display the forecast from 2027 at age 44 through the imported ending age; keep the workbook's 2026 inputs as the growth-rate base and opening portfolio source.
+- Start 2027 with 12 active months before that year begins, then roll its remaining months down during 2027. The prior 2026 first-year month count is not displayed.
+- Use 14 salary months for a complete 2027 year, prorated by remaining months when that first year is partially complete.
 - Stop salary income before age 65.
 - Use the workbook's market assumptions and planning horizon; the current import uses 6% Taiwan price growth, 6.5% US price growth and runs through age 65.
 - Keep car price, year, down-payment ratio, loan rate and term user-adjustable; read the authoritative defaults from `shared/core.js`.
@@ -57,7 +57,7 @@ For manual or automated updates, use the Google Drive folder recorded in local-o
 9. After validation, publish with:
    `powershell -File scripts/publish-github-pages.ps1 -Message "Import investment workbook"`
 
-The scheduled workflow checks this folder every 15 minutes after `DRIVE_SYNC_ENABLED=true` and the private Drive credentials are configured. It imports only changed workbook bytes, validates the desktop and mobile build, then dispatches the Pages deployment workflow. Before setup is complete, imports remain manual. Continue to refresh quotes and FX through the separate market-data workflow.
+The scheduled workflow checks this folder every 15 minutes after `DRIVE_SYNC_ENABLED=true` and the private Drive credentials are configured. It imports only changed workbook bytes, validates the desktop and mobile build, then dispatches the Pages deployment workflow. The site-level 2027 start rule remains outside the generated workbook block so later imports retain it. Continue to refresh quotes and FX through the separate market-data workflow.
 
 ## Market Data
 

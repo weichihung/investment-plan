@@ -38,14 +38,14 @@ Maintain a personal investment-planning system that provides:
 
 ## Current Confirmed Assumptions
 
-- Planning starts in 2026 at age 43 and currently runs through age 65 in 2048.
+- The website forecast starts in 2027 at age 44 and runs through age 65 in 2048; the workbook's 2026 inputs remain the projection growth baseline.
 - The imported workbook is the authority for numeric planning inputs, holdings, prices, net dividends, payout months and yearly manual investment plans.
-- The current workbook baseline has three remaining months in 2026 and is anchored to October; the count decreases automatically in later months.
-- Salary uses the workbook's remaining-month count in 2026 and 14 months annually from 2027, ending before age 65.
+- The website excludes 2026 cash flow. The 2027 first-year count starts at 12 and decreases with the month during 2027.
+- Salary uses 14 months for a complete 2027 year, prorated by remaining months during 2027, and ends before age 65.
 - Current market assumptions are 6% Taiwan price growth, 6.5% US price growth, 3% Taiwan dividend growth and 5% US dividend growth.
 - Holding cost and quantity edits are persisted only when the user presses the save-holdings button.
 - Store foreign-currency deposits in USD and convert them to TWD with the current USD/TWD rate for cash and asset totals; quote refreshes revalue the TWD equivalent without changing the USD principal.
-- Current car defaults are 2030, TWD 2,000,000, 50% down payment, 0% loan interest, 40 monthly payments and TWD 100,000 annual vehicle cost; all remain user-adjustable.
+- Current car defaults are 2030, TWD 2,000,000, 40% down payment, 1.6% loan interest, 60 monthly payments and TWD 100,000 annual vehicle cost; all remain user-adjustable.
 - Current bank minimum is TWD 650,000.
 - The car down payment is paid only from the prior year's ending bank cash. Never sell 00919 or any other security to fund it.
 - If prior-year cash is insufficient, show the shortfall and do not trigger stock sales to restore the cash reduction caused by the down payment.

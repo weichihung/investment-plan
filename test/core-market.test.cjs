@@ -15,6 +15,54 @@ require("../shared/core.js");
 
 const core = global.InvestmentCore;
 
+test("starts the workbook forecast in 2027 without resetting its growth base", () => {
+  const settings = core.clone(core.defaults);
+  settings.autoRollFirstYearMonths = false;
+  assert.equal(settings.startYear, 2027);
+  assert.equal(settings.startAge, 44);
+  assert.equal(settings.firstYearMonths, 12);
+  assert.equal(settings.firstYearDataMonth, 1);
+  const rows = core.forecast(settings);
+  assert.equal(rows[0].year, 2027);
+  assert.equal(rows[0].age, 44);
+  assert.equal(rows[0].activeMonths, 12);
+  assert.equal(rows[0].salaryMonths, 14);
+  assert.equal(rows.at(-1).year, 2048);
+  assert.equal(rows.at(-1).salary, 0);
+  assert.equal(rows.length, 22);
+  assert.ok(Math.abs(rows[0].salary - settings.monthlySalary * 14 * 1.03) < 0.01);
+  assert.ok(Math.abs(rows[0].market.VOO.price - settings.holdingSettings.VOO.price * 1.065) < 0.01);
+});
+
+test("migrates the start year while retaining saved holdings and cash", () => {
+  const legacy = core.clone(core.defaults);
+  Object.assign(legacy, { dataVersion: 35, startYear: 2026, startAge: 43, firstYearMonths: 3, firstYearDataMonth: 10, twdDeposit: 1234567 });
+  legacy.holdingSettings.VOO.units = 25;
+  const read = global.localStorage.getItem;
+  global.localStorage.getItem = () => JSON.stringify(legacy);
+  try {
+    const migrated = core.loadSettings();
+    assert.equal(migrated.startYear, 2027);
+    assert.equal(migrated.startAge, 44);
+    assert.equal(migrated.firstYearMonths, 12);
+    assert.equal(migrated.twdDeposit, 1234567);
+    assert.equal(migrated.holdingSettings.VOO.units, 25);
+  } finally {
+    global.localStorage.getItem = read;
+  }
+});
+
+test("shortens 2027 cash flow and salary months when the first year has elapsed", () => {
+  const settings = core.clone(core.defaults);
+  settings.autoRollFirstYearMonths = false;
+  settings.firstYearMonths = 5;
+  const rows = core.forecast(settings);
+  assert.equal(rows[0].activeMonths, 5);
+  assert.ok(Math.abs(rows[0].salaryMonths - 14 * 5 / 12) < 0.0001);
+  assert.equal(rows[1].activeMonths, 12);
+  assert.equal(rows[1].salaryMonths, 14);
+});
+
 test("applies a normalized remote market snapshot", async () => {
   global.fetch = async () => ({
     ok: true,

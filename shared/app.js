@@ -68,7 +68,7 @@
           <article class="panel"><div class="panel-head"><div><span class="kicker">SELECTED YEAR</span><h3 id="selectedYearTitle">年度摘要</h3></div><span class="age-chip" id="selectedAge">—</span></div><div class="summary-grid" id="yearSummary"></div><div class="detail-grid" id="yearDetail"></div></article>
           <article class="panel"><div class="panel-head"><div><span class="kicker">PLANNING NOTES</span><h3>規劃提醒</h3></div></div><div class="notice-list" id="planningNotes"></div></article>
         </div>
-        <article class="panel"><div class="panel-head"><div><span class="kicker">FULL SCHEDULE</span><h3>2026—2048 年度總表</h3></div><span class="table-hint">點擊資料列查看該年度</span></div><div class="table-scroll"><table class="data-table yearly-table"><thead><tr><th>年度</th><th>年齡</th><th>月數</th><th>薪資</th><th>股利</th><th>收入合計</th><th>股票投入</th><th>生活支出</th><th>車／房支出</th><th>年度淨現金流</th><th>銀行期初</th><th>賣股補現金</th><th>銀行期末</th><th>股票市值</th><th>總資產</th><th>年增率</th><th>平均月股利</th></tr></thead><tbody id="yearlyRows"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><div><span class="kicker">FULL SCHEDULE</span><h3 id="yearlyTableTitle">年度總表</h3></div><span class="table-hint">點擊資料列查看該年度</span></div><div class="table-scroll"><table class="data-table yearly-table"><thead><tr><th>年度</th><th>年齡</th><th>月數</th><th>薪資</th><th>股利</th><th>收入合計</th><th>股票投入</th><th>生活支出</th><th>車／房支出</th><th>年度淨現金流</th><th>銀行期初</th><th>賣股補現金</th><th>銀行期末</th><th>股票市值</th><th>總資產</th><th>年增率</th><th>平均月股利</th></tr></thead><tbody id="yearlyRows"></tbody></table></div></article>
       </section>
 
       <section class="page" data-page-panel="freedom">
@@ -87,7 +87,7 @@
         <div class="page-heading"><div><p class="eyebrow">SCENARIO SETTINGS</p><h2>投資試算參數設定</h2><p>可編輯欄位調整後，所有分頁會立即連動並儲存在目前瀏覽器。</p></div><button class="button ghost" id="resetSettings">還原附檔預設</button></div>
         <form id="settingsForm" class="settings-layout">
           <fieldset class="setting-card"><legend><b>一</b>期間與年齡</legend><div class="field-grid">
-            <label>起始年度<input name="startYear" type="number" min="2026" max="2048"></label><label>起始年齡<input name="startAge" type="number" min="18" max="80"></label><label>試算到幾歲<input name="endAge" type="number" min="18" max="100"></label><label>首年計入月數<input name="firstYearMonths" type="number" min="0" max="12"></label>
+            <label>起始年度<input name="startYear" type="number" min="2027" max="2048"></label><label>起始年齡<input name="startAge" type="number" min="18" max="80"></label><label>試算到幾歲<input name="endAge" type="number" min="18" max="100"></label><label>首年計入月數<input name="firstYearMonths" type="number" min="0" max="12"></label>
           </div><label class="toggle-row"><input name="autoRollFirstYearMonths" type="checkbox"><span>依目前月份自動滾動首年計入月數</span></label><div class="derived-line"><span>目前有效首年月數</span><strong id="effectiveMonths">—</strong></div></fieldset>
           <fieldset class="setting-card"><legend><b>二</b>市場假設</legend><div class="field-grid">
             <label>美元匯率<input name="fxRate" type="number" min="0" step="0.001"></label><label>台股股價年成長 %<input name="twPriceGrowth" type="number" step="0.1"></label><label>美股股價年成長 %<input name="usPriceGrowth" type="number" step="0.1"></label><label>台股配息年成長 %<input name="twDividendGrowth" type="number" step="0.1"></label><label>美股配息年成長 %<input name="usDividendGrowth" type="number" step="0.1"></label><label>安全提領率 %<input name="safeWithdrawalRate" type="number" min="0" step="0.1"></label>
@@ -166,6 +166,11 @@
     const dates = settings.quoteDates || {};
     $("#quoteMeta").textContent = `${settings.quoteStatus}｜台股 ${dates.TW || "—"}・美股 ${dates.US || "—"}`;
     $("#pageTitle").textContent = titles[currentPage];
+    const first = calculated.forecast[0];
+    const last = calculated.forecast.at(-1);
+    if ($("#sidebarYearRange")) $("#sidebarYearRange").textContent = `${first.year}—${last.year}`;
+    if ($("#sidebarAgeRange")) $("#sidebarAgeRange").textContent = `${first.age} 歲至 ${last.age} 歲`;
+    $("#yearlyTableTitle").textContent = `${first.year}—${last.year} 年度總表`;
   }
 
   function renderOverview() {
@@ -278,7 +283,7 @@
     }).join("");
     $("#planModeNote").textContent = settings.investmentMode === "manual"
       ? "目前採用附檔逐年金額；美股欄位以美元輸入，年度合計會依匯率換算為台幣。"
-      : "2026～2027 沿用附檔金額；2028 年起把超出現金目標的資金依年齡配置自動投入。";
+      : "2028 年以前沿用附檔金額；2028 年起把超出現金目標的資金依年齡配置自動投入。";
     const max = Math.max(...Object.values(row.investments), 1);
     $("#planAllocation").innerHTML = core.SYMBOLS.map((symbol) => `<div><span><b>${symbol}</b><small>${money(row.investments[symbol])}</small></span><i><em style="width:${row.investments[symbol] / max * 100}%"></em></i></div>`).join("");
     $("#planRows").innerHTML = calculated.forecast.map((item) => `<tr data-select-year="${item.year}" class="${item.year === selectedYear ? "selected" : ""}"><td><strong>${item.year}</strong></td><td>${item.age}</td><td>${item.activeMonths}</td>${core.SYMBOLS.map((symbol) => `<td>${money(item.investments[symbol])}</td>`).join("")}<td><strong>${money(item.plannedInvestment)}</strong></td></tr>`).join("");
