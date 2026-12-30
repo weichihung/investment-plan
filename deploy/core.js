@@ -2,24 +2,24 @@
   "use strict";
 
   const STORAGE_KEY = "investment-plan-settings-v2";
-  const DATA_VERSION = 36;
+  const DATA_VERSION = 37;
   const PLANNING_START_YEAR = 2027;
   const DIVIDEND_NET_FACTOR = 0.8;
   const SYMBOLS = ["VOO", "NVDA", "0050", "0056", "00919", "00631L"];
 
   // BEGIN WORKBOOK IMPORT
   const WORKBOOK_DATA = Object.freeze({
-    "sourceFile": "投資試算表_2026-2048.xlsx",
-    "sourceModifiedAt": "2026-12-17T05:40:27+00:00",
-    "sourceSha256": "24f339d01a29b40cb3fb1d75af71b5d329d9a85f0853fc0c6b050c8bf658ff54",
+    "sourceFile": "投資試算表_2027-2048.xlsx",
+    "sourceModifiedAt": "2026-12-30T08:57:32+00:00",
+    "sourceSha256": "7faefad32ba6123c83088674de520ba07d89dba3386d86038873f16aad61f4ce",
     "settings": {
-      "startYear": 2026,
-      "startAge": 43,
+      "startYear": 2027,
+      "startAge": 44,
       "endAge": 65,
       "autoRollFirstYearMonths": true,
-      "firstYearMonths": 3,
-      "firstYearDataMonth": 10,
-      "fxRate": 33.195,
+      "firstYearMonths": 12,
+      "firstYearDataMonth": 1,
+      "fxRate": 33.135,
       "twPriceGrowth": 6,
       "usPriceGrowth": 6.5,
       "twDividendGrowth": 3,
@@ -31,9 +31,9 @@
       "fixedMonthly": 22000,
       "expenseInflation": 2.5,
       "annualSalaryMonths": 14,
-      "twdDeposit": 1196669,
-      "foreignDepositUsd": 9329.56770598,
-      "foreignDepositTwd": 309695,
+      "twdDeposit": 1182686,
+      "foreignDepositUsd": 9079.28172627,
+      "foreignDepositTwd": 300842,
       "bankMinimum": 650000,
       "carYear": 2030,
       "carPrice": 2000000,
@@ -47,49 +47,49 @@
       "homeLoanRate": 0,
       "homeLoanMonths": 0,
       "annualHomeCost": 0,
-      "updatedAt": "2026-12-17T07:44:42+00:00",
+      "updatedAt": "2026-12-30T09:21:18+00:00",
       "quoteStatus": "Excel 附檔匯入（零值報價沿用上次有效值，配息已折減 20%）",
       "quoteDates": {
-        "TW": "2026-12-17",
-        "US": "2026-12-17",
-        "FX": "2026-12-17"
+        "TW": "2026-12-30",
+        "US": "2026-12-30",
+        "FX": "2026-12-30"
       }
     },
     "holdingSettings": {
       "VOO": {
         "units": 19.18058,
         "cost": 584.664,
-        "price": 643.6937,
+        "price": 676.97,
         "annualDividend": 6.13536
       },
       "NVDA": {
-        "units": 128.79094,
-        "cost": 154.558,
-        "price": 126.33,
+        "units": 130.95701,
+        "cost": 154.293,
+        "price": 140.32,
         "annualDividend": 0.544
       },
       "0050": {
-        "units": 44.11,
-        "cost": 47.07,
-        "price": 89.95,
+        "units": 44.289,
+        "cost": 47.24,
+        "price": 91.5,
         "annualDividend": 1.28
       },
       "0056": {
         "units": 32,
         "cost": 31.03,
-        "price": 45.31,
+        "price": 45.76,
         "annualDividend": 3.9488
       },
       "00919": {
         "units": 51,
         "cost": 23.48,
-        "price": 25.57,
+        "price": 26.37,
         "annualDividend": 3.072
       },
       "00631L": {
         "units": 0,
         "cost": 0,
-        "price": 22,
+        "price": 24.34,
         "annualDividend": 0
       }
     },
@@ -125,14 +125,6 @@
       "00631L": []
     },
     "manualPlans": {
-      "2026": {
-        "VOO": 200,
-        "NVDA": 600,
-        "0050": 60000,
-        "0056": 0,
-        "00919": 0,
-        "00631L": 0
-      },
       "2027": {
         "VOO": 200,
         "NVDA": 400,
