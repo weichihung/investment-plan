@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T03:04:59.818Z",
+  "generatedAt": "2027-01-02T02:51:41.331Z",
   "status": "complete",
   "quotes": {
     "VOO": {
@@ -48,8 +48,8 @@
   },
   "fx": {
     "USD_TWD": {
-      "rate": 33.169023,
-      "date": "2027-01-01",
+      "rate": 33.182384,
+      "date": "2027-01-02",
       "source": "ExchangeRate-API"
     }
   },
